@@ -1,0 +1,38 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "VulnerabilityReport",
+    "type": "object",
+    "required": ["title", "cvss", "executive_summary", "technical_analysis", "impact_assessment", "affected_assets", "remediation", "references", "validated"],
+    "properties": {
+      "title": { "type": "string" },
+      "cvss": {
+        "type": "object",
+        "required": ["score", "vector", "justification"],
+        "properties": {
+          "score": { "type": "number", "minimum": 0, "maximum": 10 },
+          "vector": { "type": "string" },
+          "justification": { "type": "string" }
+        }
+      },
+      "executive_summary": { "type": "string" },
+      "technical_analysis": { "type": "string" },
+      "impact_assessment": { "type": "string" },
+      "affected_assets": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "remediation": {
+        "type": "object",
+        "properties": {
+          "strategy": { "type": "string" },
+          "code_fix": { "type": "string" }
+        },
+        "required": ["strategy", "code_fix"]
+      },
+      "references": {
+        "type": "array",
+        "items": { "type": "string", "format": "uri" }
+      },
+      "validated": { "type": "boolean" }
+    }
+  }
